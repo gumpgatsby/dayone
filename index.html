@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DayOne">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>DayOne · 每日成长中枢</title>
+<style>
+:root{--bg:#090e1c;--panel:#111a2d;--panel2:#151f35;--line:#26334c;--text:#edf3ff;--muted:#8e9bb5;--cyan:#6fe4e0;--blue:#8caeff;--violet:#b49aff;--pink:#ff9fbd;--gold:#ffd38a;--green:#8fe0b5;--radius:19px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -5%,#1b3151 0,transparent 35%),radial-gradient(ellipse at 100% 30%,#241d49 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1050px;margin:auto;padding:18px 16px 92px}.top{display:flex;align-items:center;justify-content:space-between;padding:10px 2px 22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#6fe4e0,#8caeff 55%,#b49aff);display:grid;place-items:center;color:#09111f;font-weight:900;font-size:20px;box-shadow:0 6px 24px #6fe4e033}.brand h1{font-size:19px;margin:0;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;margin-top:3px}.date{font-size:12px;color:var(--muted);text-align:right}.hello{margin:4px 0 20px}.hello .eyebrow{font-size:11px;color:var(--cyan);letter-spacing:.16em}.hello h2{font-size:clamp(24px,5vw,34px);margin:7px 0 5px;letter-spacing:-.03em}.hello p{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1.35fr .9fr;gap:14px}.panel{background:linear-gradient(145deg,#141f35ed,#10182aee);border:1px solid #293750;border-radius:var(--radius);padding:17px;box-shadow:0 12px 35px #00000018;min-width:0}.panel h3{font-size:14px;margin:0;font-weight:700}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.pill{border:1px solid #34445e;border-radius:99px;padding:5px 9px;font-size:10px;color:#b9c7df;background:#17243b}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric{padding:12px;border-radius:14px;background:#0d1628;border:1px solid #24334d}.metric b{display:block;font-size:23px;font-variant-numeric:tabular-nums}.metric span{font-size:10px;color:var(--muted)}.metric em{font-style:normal;color:var(--cyan);font-size:10px;display:block;margin-top:4px}
+.tasklist{display:grid;gap:8px}.task{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid #25334c;background:#0d1628;border-radius:12px}.task input{accent-color:#6fe4e0;width:17px;height:17px}.task .tasktext{flex:1;font-size:12px;min-width:0;overflow-wrap:anywhere}.task.done .tasktext{text-decoration:line-through;color:#75839c}.tag{font-size:9px;color:#a9c6ff;background:#1a2b49;padding:4px 7px;border-radius:8px}.addrow{display:flex;gap:7px;margin-top:10px}.addrow input,.field input,.field textarea,.field select{width:100%;min-width:0;background:#0a1324;border:1px solid #2a3a56;color:var(--text);border-radius:11px;padding:10px 11px;outline:none;font-size:12px}.addrow input:focus,.field input:focus,.field textarea:focus{border-color:#6fe4e0}.btn{border:0;border-radius:11px;padding:10px 13px;background:linear-gradient(135deg,#6fe4e0,#8caeff);color:#071321;font-size:11px;font-weight:800;white-space:nowrap}.btn.secondary{background:#1b2942;color:#d8e6ff;border:1px solid #344761}.btn.ghost{background:transparent;border:1px solid #344761;color:#b9c7df}
+.ringrow{display:flex;align-items:center;gap:17px}.ring{width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--cyan) var(--v),#24334c 0);display:grid;place-items:center;flex:none;position:relative}.ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#111a2d}.ring strong{z-index:1;font-size:23px}.ring small{display:block;font-size:9px;color:var(--muted);text-align:center;font-weight:400}.ringinfo{flex:1}.ringinfo b{font-size:13px}.ringinfo p{font-size:11px;line-height:1.6;color:var(--muted);margin:6px 0}
+.chart{height:100px;display:flex;align-items:end;gap:8px;padding:10px 2px 0}.barcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:end}.bar{width:min(22px,75%);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#6fe4e0,#648dff);min-height:3px}.barcol span{font-size:9px;color:var(--muted)}
+.focus{display:flex;align-items:center;gap:13px}.timer{font-size:31px;font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:-.04em;color:var(--cyan)}.focuscontrols{display:flex;gap:7px;flex-wrap:wrap}.focusdesc{font-size:11px;color:var(--muted);margin:5px 0 12px}
+.moodrow{display:flex;justify-content:space-between;gap:7px}.mood{flex:1;border:1px solid #2b3a54;background:#0c1526;border-radius:12px;padding:10px 3px;color:var(--muted);font-size:18px}.mood span{display:block;font-size:9px;margin-top:4px}.mood.active{border-color:var(--cyan);background:#16303a;color:#fff;box-shadow:0 0 0 2px #6fe4e01a}
+.field{display:grid;gap:6px;margin-bottom:10px}.field label{font-size:10px;color:var(--muted)}.field textarea{min-height:65px;resize:vertical}.loglist{display:grid;gap:7px;margin-top:10px}.logitem{font-size:11px;padding:9px 10px;border-radius:10px;background:#0d1628;border:1px solid #25334c;line-height:1.5}.logitem small{display:block;color:var(--muted);font-size:9px;margin-bottom:3px}
+.tabs{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#0b1221ee;border-top:1px solid #26344c;backdrop-filter:blur(16px);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px}.tab{flex:1;max-width:150px;border:0;background:transparent;color:#8290aa;padding:7px 3px;border-radius:12px;font-size:10px}.tab b{display:block;font-size:17px;margin-bottom:3px;font-weight:500}.tab.active{background:#1b2a43;color:var(--cyan)}
+.view{display:none}.view.active{display:block}.sectiongrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.full{grid-column:1/-1}.empty{font-size:11px;color:var(--muted);text-align:center;padding:15px}.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#e5fdf8;color:#10212a;padding:9px 14px;border-radius:99px;font-size:11px;opacity:0;pointer-events:none;transition:.2s;z-index:30}.toast.show{opacity:1}
+.authbar{margin:0 0 16px;padding:13px 15px;border:1px solid #2b3c58;border-radius:16px;background:linear-gradient(120deg,#12243a,#171b35);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.authbar .authmeta{min-width:0;flex:1}.authbar strong{font-size:12px;display:block}.authbar small{font-size:10px;color:var(--muted);display:block;margin-top:4px}.authactions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.authactions input{width:min(180px,38vw);background:#0a1324;border:1px solid #344761;color:var(--text);border-radius:9px;padding:9px;font-size:11px}.authhint{font-size:10px;color:var(--muted);width:100%;line-height:1.5}.syncdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8e9bb5;margin-right:5px}.syncdot.ok{background:#8fe0b5}.syncdot.busy{background:#ffd38a}.syncdot.err{background:#ff9fbd}
+.footer{text-align:center;color:#586780;font-size:9px;margin:20px 0}
+@media(max-width:700px){.grid,.sectiongrid{grid-template-columns:1fr}.app{padding:13px 12px 90px}.panel{padding:15px}.top{padding-bottom:18px}.metrics{gap:6px}.metric{padding:10px}.metric b{font-size:20px}.ring{width:100px;height:100px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">D</div><div><h1>DayOne</h1><small>YOUR PERSONAL GROWTH HUB</small></div></div><div class="date" id="todayDate">----</div></header>
+<section class="authbar" id="authBar">
+ <div class="authmeta"><strong><span class="syncdot" id="syncDot"></span><span id="syncTitle">跨设备同步：尚未登录</span></strong><small id="syncSub">使用同一个邮箱登录，即可在 iPhone 和 iPad 间同步数据。</small></div>
+ <div class="authactions" id="authActions"><input id="authEmail" type="email" autocomplete="email" placeholder="邮箱地址"><input id="authPassword" type="password" autocomplete="current-password" placeholder="密码（至少 6 位）"><button class="btn" id="loginBtn">登录</button><button class="btn secondary" id="signupBtn">注册</button></div>
+ <div class="authhint" id="authHint">首次使用：先注册邮箱账号，再在另一台设备使用相同账号登录。邮箱验证设置取决于 Supabase 项目配置。</div>
+</section>
+<div class="hello"><div class="eyebrow">ONE DAY AT A TIME · 一天一点点</div><h2 id="greeting">晚上好，今天也辛苦了。</h2><p>学习、科研、生活，都值得被认真记录。</p></div>
+
+<section class="view active" id="home">
+<div class="grid">
+ <div class="panel">
+  <div class="panelhead"><h3>今日任务</h3><span class="pill" id="taskCount">0 / 0 已完成</span></div>
+  <div class="tasklist" id="tasks"></div>
+  <div class="addrow"><input id="taskInput" placeholder="添加一件今天想完成的事…" maxlength="90"><button class="btn" id="addTask">＋ 添加</button></div>
+ </div>
+ <div class="panel">
+  <div class="panelhead"><h3>今日概览</h3><span class="pill">LIVE</span></div>
+  <div class="metrics">
+   <div class="metric"><b id="doneMetric">0</b><span>完成任务</span><em>今日</em></div>
+   <div class="metric"><b id="studyMetric">0</b><span>专注分钟</span><em>累计</em></div>
+   <div class="metric"><b id="moodMetric">—</b><span>心情状态</span><em>自我感受</em></div>
+  </div>
+  <div style="height:16px"></div>
+  <div class="ringrow"><div class="ring" id="ring" style="--v:0%"><strong id="ringPct">0%<small>今日完成</small></strong></div><div class="ringinfo"><b id="ringTitle">从一件小事开始</b><p id="ringDesc">不用一次做完所有事，先完成最重要的一件。</p></div></div>
+ </div>
+ <div class="panel">
+  <div class="panelhead"><h3>专注计时</h3><span class="pill">FOCUS</span></div>
+  <div class="focus"><div class="timer" id="timer">25:00</div><div class="focuscontrols"><button class="btn" id="timerStart">开始</button><button class="btn secondary" id="timerReset">重置</button></div></div>
+  <div class="focusdesc" id="timerDesc">建议：专注 25 分钟，休息 5 分钟。完成后自动累计学习时间。</div>
+ </div>
+ <div class="panel">
+  <div class="panelhead"><h3>本周专注趋势</h3><span class="tiny">分钟</span></div>
+  <div class="chart" id="weekChart"></div>
+ </div>
+</div>
+</section>
+
+<section class="view" id="study">
+<div class="sectiongrid">
+ <div class="panel full"><div class="panelhead"><h3>医学学习记录</h3><span class="pill">MED STUDY</span></div>
+  <div class="field"><label>课程 / 学科</label><input id="studySubject" placeholder="例如：局部解剖学、生物化学、病理学"></div>
+  <div class="field"><label>今天学到了什么</label><textarea id="studyNote" placeholder="记录一个知识点、一道错题，或今天没弄懂的问题…"></textarea></div>
+  <button class="btn" id="saveStudy">保存学习记录</button><div class="loglist" id="studyLogs"></div>
+ </div>
+ <div class="panel"><div class="panelhead"><h3>学习习惯建议</h3></div><div class="logitem">🧠 主动回忆：合上书，先尝试自己讲出来。</div><div class="logitem">🔁 间隔复习：今天学的内容，明天再快速回顾。</div><div class="logitem">✍️ 错题复盘：记录为什么错，比只记答案更重要。</div></div>
+ <div class="panel"><div class="panelhead"><h3>专注累计</h3></div><div class="metric"><b id="studyTotal">0 min</b><span>本机累计记录</span></div><p class="tiny">使用首页专注计时器完成计时后自动累计。</p></div>
+</div>
+</section>
+
+<section class="view" id="research">
+<div class="sectiongrid">
+ <div class="panel full"><div class="panelhead"><h3>科研实验日志</h3><span class="pill">RESEARCH</span></div>
+  <div class="field"><label>项目 / 实验名称</label><input id="researchTitle" placeholder="例如：OIR 模型、免疫荧光、数据分析"></div>
+  <div class="field"><label>今天做了什么</label><textarea id="researchWork" placeholder="实验步骤、分析内容、阅读文献或讨论结论…"></textarea></div>
+  <div class="field"><label>结果 / 问题 / 下一步</label><textarea id="researchNext" placeholder="记录观察结果、异常情况，以及下一步计划…"></textarea></div>
+  <button class="btn" id="saveResearch">保存科研记录</button><div class="loglist" id="researchLogs"></div>
+ </div>
+ <div class="panel"><div class="panelhead"><h3>科研记录小提示</h3></div><p class="tiny" style="line-height:1.8">尽量记录可复现的信息：日期、样本/材料、关键参数、观察结果和偏差。不要只写“实验失败”，写清楚失败发生在哪里。</p></div>
+ <div class="panel"><div class="panelhead"><h3>记录总数</h3></div><div class="metric"><b id="researchTotal">0</b><span>条本机科研日志</span></div></div>
+</div>
+</section>
+
+<section class="view" id="life">
+<div class="sectiongrid">
+ <div class="panel"><div class="panelhead"><h3>今天的心情</h3><span class="pill">MOOD</span></div><div class="moodrow" id="moods"><button class="mood" data-v="1">😣<span>低落</span></button><button class="mood" data-v="2">😕<span>一般</span></button><button class="mood" data-v="3">🙂<span>还好</span></button><button class="mood" data-v="4">😊<span>不错</span></button><button class="mood" data-v="5">🤩<span>开心</span></button></div><p class="tiny" id="moodHint">不必强迫自己开心，真实记录就好。</p></div>
+ <div class="panel"><div class="panelhead"><h3>今天值得记住</h3><span class="pill">LITTLE JOY</span></div><div class="field"><textarea id="joyInput" placeholder="一顿好吃的饭、一段散步、一个小进步…"></textarea></div><button class="btn" id="saveJoy">收藏今天</button><div class="loglist" id="joyLogs"></div></div>
+ <div class="panel full"><div class="panelhead"><h3>两个人的小日子</h3><span class="pill">TOGETHER</span></div>
+  <div class="field"><label>想和她一起做的一件事</label><input id="dateIdea" placeholder="例如：找一家新咖啡店、一起看日落"></div>
+  <div class="field"><label>今天想留住的共同回忆</label><textarea id="dateMemory" placeholder="写下一件小事，不用很隆重…"></textarea></div>
+  <button class="btn" id="saveDate">保存这份小约定 / 回忆</button><div class="loglist" id="dateLogs"></div>
+ </div>
+</div>
+</section>
+<div class="footer">DAYONE · SMALL STEPS, MEANINGFUL DAYS · 登录后自动同步到云端</div>
+</div>
+<nav class="tabs">
+ <button class="tab active" data-view="home"><b>⌂</b>总览</button>
+ <button class="tab" data-view="study"><b>✳</b>医学学习</button>
+ <button class="tab" data-view="research"><b>⌁</b>科研</button>
+ <button class="tab" data-view="life"><b>♡</b>生活</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script>
+(()=> {
+const KEY='dayone-personal-hub-v1';
+const empty=()=>({tasks:[],study:[],research:[],joy:[],dates:[],moods:{},focus:{},timerSeconds:1500});
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||empty()}catch(e){data=empty()}
+const $=id=>document.getElementById(id),today=()=>new Date().toLocaleDateString('sv-SE');
+const stamp=()=>new Date().toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+let supabase=null,session=null,syncTimer=null,syncBusy=false;
+function setSyncState(kind,title,sub){$('syncDot').className='syncdot '+kind;$('syncTitle').textContent=title;$('syncSub').textContent=sub||''}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast('保存失败：本机存储空间可能不足')}if(session&&supabase){clearTimeout(syncTimer);setSyncState('busy','正在同步…','本机已保存，正在上传云端。');syncTimer=setTimeout(syncNow,700)}}
+function mergeData(local,cloud){const out={...empty(),...cloud};for(const k of ['tasks','study','research','joy','dates']){const all=[...(cloud[k]||[]),...(local[k]||[])],seen=new Set();out[k]=all.filter(x=>{const key=k==='tasks'&&x.id?String(x.id):JSON.stringify(x);if(seen.has(key))return false;seen.add(key);return true})}out.moods={...(local.moods||{}),...(cloud.moods||{})};out.focus={...(local.focus||{})};for(const [k,v] of Object.entries(cloud.focus||{}))out.focus[k]=Math.max(Number(out.focus[k]||0),Number(v||0));return out}
+async function syncNow(){if(!session||!supabase||syncBusy)return;syncBusy=true;try{const {error}=await supabase.from('dayone_data').upsert({user_id:session.user.id,data,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;setSyncState('ok','已同步','云端数据已更新 · '+session.user.email)}catch(e){setSyncState('err','同步失败',e.message||'请检查网络和 Supabase 配置。')}finally{syncBusy=false}}
+async function applySession(s){session=s;if(!s){$('authActions').style.display='flex';$('authHint').textContent='首次使用：先注册邮箱账号，再在另一台设备使用相同账号登录。';setSyncState('','跨设备同步：尚未登录','当前数据仍保存在这台设备。');return} $('authActions').innerHTML='<button class="btn secondary" id="syncNowBtn">立即同步</button><button class="btn ghost" id="logoutBtn">退出登录</button>';$('authActions').style.display='flex';$('authHint').textContent='已登录：'+s.user.email+'。请在另一台设备登录同一邮箱。';$('syncNowBtn').onclick=syncNow;$('logoutBtn').onclick=async()=>{await supabase.auth.signOut()};setSyncState('busy','正在读取云端数据…','正在与其他设备合并记录。');try{const {data:row,error}=await supabase.from('dayone_data').select('data').eq('user_id',s.user.id).maybeSingle();if(error)throw error;if(row&&row.data){data=mergeData(data,row.data);localStorage.setItem(KEY,JSON.stringify(data));renderAll();await syncNow()}else{await syncNow()}}catch(e){setSyncState('err','云端读取失败',e.message||'请检查数据库表和访问策略。')}}
+async function authAction(kind){if(!supabase)return toast('请先填写 config.js 中的 Supabase 配置');const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||!password)return toast('请输入邮箱和密码');if(password.length<6)return toast('密码至少需要 6 位');$('loginBtn').disabled=$('signupBtn').disabled=true;try{const result=kind==='signup'?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(kind==='signup'&&!result.data.session)toast('注册成功，请先查收验证邮件');else toast(kind==='signup'?'注册成功':'登录成功');if(result.data.session)await applySession(result.data.session)}catch(e){toast(e.message||'操作失败')}finally{$('loginBtn').disabled=$('signupBtn').disabled=false}}
+$('loginBtn').onclick=()=>authAction('login');$('signupBtn').onclick=()=>authAction('signup');
+if(window.supabase&&window.DAYONE_CONFIG&&DAYONE_CONFIG.url&&DAYONE_CONFIG.anonKey&&!DAYONE_CONFIG.url.includes('YOUR_')){supabase=window.supabase.createClient(DAYONE_CONFIG.url,DAYONE_CONFIG.anonKey);supabase.auth.onAuthStateChange((_event,s)=>{setTimeout(()=>applySession(s),0)});supabase.auth.getSession().then(({data:{session:s}})=>applySession(s))}else{setSyncState('err','需要完成云端配置','请按部署包中的 README 配置 Supabase；未配置时仍可本机使用。');$('authHint').textContent='先完成 Supabase 项目配置，再使用邮箱注册和登录。'}
+function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function moodToday(){return data.moods[today()]||0}
+function moodName(v){return ['','低落','一般','还好','不错','开心'][v]||'—'}
+function renderDate(){const d=new Date();$('todayDate').textContent=d.toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'});const h=d.getHours();$('greeting').textContent=(h<11?'早上好':h<14?'中午好':h<18?'下午好':'晚上好')+'，今天也辛苦了。'}
+function renderTasks(){const arr=data.tasks.filter(t=>t.date===today());$('tasks').innerHTML=arr.length?arr.map(t=>`<label class="task ${t.done?'done':''}"><input type="checkbox" data-task="${t.id}" ${t.done?'checked':''}><span class="tasktext">${esc(t.text)}</span><span class="tag">${t.done?'完成':'待办'}</span></label>`).join(''):'<div class="empty">今天还没有任务，给自己安排一件小事吧。</div>';const done=arr.filter(t=>t.done).length;$('taskCount').textContent=`${done} / ${arr.length} 已完成`;$('doneMetric').textContent=done;const pct=arr.length?Math.round(done/arr.length*100):0;$('ring').style.setProperty('--v',pct+'%');$('ringPct').innerHTML=pct+'%<small>今日完成</small>';$('ringTitle').textContent=arr.length?(pct===100?'今天全部完成！':'继续稳步推进'):'从一件小事开始';$('ringDesc').textContent=arr.length?`还有 ${arr.length-done} 件事，按自己的节奏来。`:'不用一次做完所有事，先完成最重要的一件。';$('tasks').querySelectorAll('[data-task]').forEach(el=>el.addEventListener('change',()=>{const t=data.tasks.find(x=>x.id===el.dataset.task);if(t)t.done=el.checked;persist();renderAll()}))}
+function addTask(){const v=$('taskInput').value.trim();if(!v)return;data.tasks.push({id:String(Date.now())+Math.random(),text:v,date:today(),done:false});$('taskInput').value='';persist();renderAll()}
+$('addTask').onclick=addTask;$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
+function renderChart(){const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.toLocaleDateString('sv-SE');days.push({k,label:d.toLocaleDateString('zh-CN',{weekday:'short'}),v:data.focus[k]||0})}const max=Math.max(30,...days.map(x=>x.v));$('weekChart').innerHTML=days.map(x=>`<div class="barcol"><div class="bar" style="height:${Math.max(3,x.v/max*72)}px" title="${x.v} 分钟"></div><span>${x.label}</span></div>`).join('')}
+function renderLogs(id,arr){$(id).innerHTML=arr.length?arr.slice().reverse().slice(0,12).map(x=>`<div class="logitem"><small>${esc(x.time)}</small><b>${esc(x.title||'记录')}</b><div>${esc(x.body||'')}</div>${x.extra?'<div class="muted">'+esc(x.extra)+'</div>':''}</div>`).join(''):'<div class="empty">还没有记录，第一条由今天开始。</div>'}
+$('saveStudy').onclick=()=>{const a=$('studySubject').value.trim(),b=$('studyNote').value.trim();if(!a&&!b)return toast('先写一点学习内容吧');data.study.push({time:stamp(),title:a||'学习记录',body:b});$('studySubject').value='';$('studyNote').value='';persist();renderAll();toast('学习记录已保存')};
+$('saveResearch').onclick=()=>{const a=$('researchTitle').value.trim(),b=$('researchWork').value.trim(),c=$('researchNext').value.trim();if(!a&&!b&&!c)return toast('先写一点实验内容吧');data.research.push({time:stamp(),title:a||'科研记录',body:b,extra:c});$('researchTitle').value='';$('researchWork').value='';$('researchNext').value='';persist();renderAll();toast('科研记录已保存')};
+$('saveJoy').onclick=()=>{const v=$('joyInput').value.trim();if(!v)return toast('写下一件小事再收藏吧');data.joy.push({time:stamp(),title:'今天值得记住',body:v});$('joyInput').value='';persist();renderAll();toast('这份小快乐收藏好了')};
+$('saveDate').onclick=()=>{const a=$('dateIdea').value.trim(),b=$('dateMemory').value.trim();if(!a&&!b)return toast('写下一个约定或回忆吧');data.dates.push({time:stamp(),title:a||'共同回忆',body:b||'想一起完成的小事'});$('dateIdea').value='';$('dateMemory').value='';persist();renderAll();toast('已收好这份小日子')};
+$('moods').querySelectorAll('[data-v]').forEach(btn=>btn.onclick=()=>{data.moods[today()]=Number(btn.dataset.v);persist();renderAll();toast('今天的心情已记录')});
+let timer=null,remaining=1500,running=false;
+function showTimer(){const m=Math.floor(remaining/60),s=remaining%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('timerStart').textContent=running?'暂停':'开始'}
+$('timerStart').onclick=()=>{if(running){running=false;clearInterval(timer);timer=null;showTimer();return}running=true;showTimer();timer=setInterval(()=>{remaining--;if(remaining<=0){clearInterval(timer);timer=null;running=false;data.focus[today()]=(data.focus[today()]||0)+25;persist();remaining=1500;renderAll();toast('专注完成！休息一下吧 🌿')}else showTimer()},1000)};
+$('timerReset').onclick=()=>{running=false;clearInterval(timer);timer=null;remaining=1500;showTimer()};
+function renderLife(){const m=moodToday();$('moodMetric').textContent=m?moodName(m):'—';$('moodHint').textContent=m?'今天的心情：'+moodName(m)+'。谢谢你认真感受自己。':'不必强迫自己开心，真实记录就好。';$('moods').querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('active',Number(b.dataset.v)===m))}
+function renderAll(){renderDate();renderTasks();renderChart();renderLife();renderLogs('studyLogs',data.study);renderLogs('researchLogs',data.research);renderLogs('joyLogs',data.joy);renderLogs('dateLogs',data.dates);const total=Object.values(data.focus).reduce((a,b)=>a+b,0);$('studyMetric').textContent=total;$('studyTotal').textContent=total+' min';$('researchTotal').textContent=data.research.length;showTimer()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));window.scrollTo({top:0,behavior:'smooth'})});
+renderAll();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script>
+</body></html>
